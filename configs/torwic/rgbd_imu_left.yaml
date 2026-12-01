@@ -1,0 +1,59 @@
+%YAML:1.0
+
+# TorWIC left Azure RGB-D camera with its co-located IMU.
+# Depth PNG values are millimetres and registered to image_left.
+File.version: "1.0"
+
+Camera.type: "PinHole"
+Camera1.fx: 621.397474650905
+Camera1.fy: 620.649424677401
+Camera1.cx: 649.644481364277
+Camera1.cy: 367.908146431575
+Camera1.k1: 0.0754678811883405
+Camera1.k2: -0.0314893098110791
+Camera1.p1: 0.00101924098521082
+Camera1.p2: 0.00209529701722382
+Camera1.k3: -0.000935223936623030
+
+Camera.width: 1280
+Camera.height: 720
+Camera.fps: 10
+Camera.RGB: 0
+
+Stereo.b: 0.075
+Stereo.ThDepth: 80.0
+RGBD.DepthMapFactor: 1000.0
+
+# ORB-SLAM3 requires camera-to-body T_b_c1. TorWIC publishes the pose of
+# the IMU in the camera frame, so the released transform is inverted here.
+IMU.T_b_c1: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: f
+   data: [ -0.0034433818,  0.0004369074, -0.9999939761, -0.0473023395,
+           -0.9999933423,  0.0012061993,  0.0034439066, -0.0284641766,
+            0.0012076967,  0.9999991771,  0.0004327511,  0.0031737028,
+            0.0,           0.0,           0.0,           1.0 ]
+IMU.Frequency: 206.0
+IMU.NoiseGyro: 1.7e-4
+IMU.NoiseAcc: 2.0e-3
+IMU.GyroWalk: 1.94e-5
+IMU.AccWalk: 3.0e-3
+IMU.InsertKFsWhenLost: 0
+
+ORBextractor.nFeatures: 4000
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500.0
